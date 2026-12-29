@@ -1,9 +1,5 @@
 # 香港观鸟手册
 
-手册的公开网址已迁至 [hk-bird-guide.pages.dev](https://hk-bird-guide.pages.dev/)。原 GitHub Pages 项目入口会转到新站，保留章节及鸟种链接。
-
-如在旧站使用过观鸟笔记，可在原设备及浏览器[导出旧站笔记](https://gavin730.github.io/hk-bird-guide/notes.html)，然后到[新站笔记](https://hk-bird-guide.pages.dev/#/notes)合并 JSON 备份。
-
 [在线阅读](https://hk-bird-guide.pages.dev/)　·　[分章图鉴](https://hk-bird-guide.pages.dev/#/list)　·　[易混对照](https://hk-bird-guide.pages.dev/#/compare)　·　[野外指南](https://hk-bird-guide.pages.dev/#/guide)
 
 从香港公园、林地、湿地与海岸常见的鸟出发，认识 347 种香港及东亚鸟类。四章按目、科、属、种编排。每种附中文名、学名、保护资料、羽色、生活习性、声音、辨别提示和寻找方法。
