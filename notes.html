@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
+<title>匯出舊站筆記 · Hong Kong Bird Guide</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#123d37;font:16px/1.8 system-ui,sans-serif}header{background:#103c38;color:white;padding:17px 6%;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}nav{display:flex;gap:5px}nav button{background:#20544a;padding:4px 10px}nav [aria-pressed=true]{background:#f6d78e;color:#173b36}main{margin:6vh auto;width:min(620px,91vw);padding:clamp(18px,5vw,40px);background:#fff;border-radius:14px;border:1px solid #dadfd7}h1{font-size:clamp(24px,5vw,37px);line-height:1.4;margin:6px 0 14px}p{margin:.9em 0}button{font:inherit;cursor:pointer;border:0;border-radius:8px;color:#fff;background:#115949;padding:10px 20px}button:disabled{cursor:default;opacity:.45}a{color:#125e50}#status{border-radius:8px;padding:12px 16px;background:#e5f0e9;font-weight:600}small{display:block;color:#526b64;margin-top:20px}#open{display:block;margin-top:16px;font-weight:600}
+</style></head>
+<body>
+<header><strong>Hong Kong Bird Guide</strong><nav><button lang="zh-Hans">简体</button><button lang="zh-Hant">繁體</button><button lang="en">English</button></nav></header>
+<main>
+<h1 id="title">匯出舊站筆記</h1>
+<noscript>請開啟 JavaScript 以讀取本機備份。 Please enable JavaScript.</noscript>
+<p id="intro"></p>
+<p id="status" role="status"></p>
+<button type="button" id="save" disabled>匯出 JSON</button>
+<p id="merge"></p>
+<a href="https://hk-bird-guide.pages.dev/#/notes" id="open">香港觀鳥手冊 ↗</a>
+<small id="privacy"></small>
+</main>
+<script>
+const get=s=>document.getElementById(s);
+const rows=[
+['导出旧站笔记','请使用原来阅读 GitHub 版手册的设备和浏览器。两个网址分别保存收藏和观鸟记录。','导出 JSON 备份','导出后，在新站的「观鸟笔记」里选择「合并备份」，打开刚才保存的 JSON 文件。','打开新站观鸟笔记 ↗','只在此浏览器读取手册笔记。导出不会上传或删除记录。','这个浏览器没有找到旧站的收藏或笔记。','暂时无法读取。请检查浏览器是否允许本地存储。'],
+['匯出舊站筆記','請使用原來閱讀 GitHub 版手冊的裝置和瀏覽器。兩個網址分開儲存收藏和觀鳥記錄。','匯出 JSON 備份','匯出後，在新站的「觀鳥筆記」選擇「合併備份」，開啟剛儲存的 JSON 檔案。','開啟新站觀鳥筆記 ↗','只在此瀏覽器讀取手冊筆記。匯出不會上傳或刪除記錄。','這個瀏覽器沒有舊站的收藏或筆記。','暫時無法讀取，請檢查瀏覽器是否允許本機儲存。'],
+['Export earlier notes','Use the device and browser where you read the GitHub edition. The two sites store favourites and sightings separately.','Export JSON backup','On the new site open Notebook, select the option to merge a backup and choose the JSON file you just saved.','Open the new notebook ↗','Only the guide’s local data is read. Nothing is uploaded or deleted.','No earlier favourites or sightings were found in this browser.','The browser could not read this backup. Check local storage settings.']];
+let birds={},favs=0,logs=0,error=false;
+try{
+ const raw=JSON.parse(localStorage.getItem('hkbirdguide_web_v2')||'{}');
+ if(!raw||Array.isArray(raw)||typeof raw!=='object')throw Error();
+ for(const [k,b] of Object.entries(raw)){
+   if(!/^\d+$/.test(k)||!b||typeof b!=='object')continue;
+   const fav=b.fav===true,ls=Array.isArray(b.logs)?b.logs:[];
+   if(fav||ls.length){birds[k]={fav,logs:ls};favs+=+fav;logs+=ls.length}
+ }
+}catch{error=true}
+const nav=Array.from(document.querySelectorAll('nav button'));
+function present(i){
+ document.documentElement.lang=nav[i].lang;
+ nav.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===i)));
+ const r=rows[i];
+ ['title','intro','save','merge','open','privacy'].forEach((id,k)=>get(id).textContent=r[k]);
+ get('status').textContent=error?r[7]:!favs&&!logs?r[6]:[favs+' 个收藏 · '+logs+' 条记录',favs+' 個收藏 · '+logs+' 條記錄',favs+' saved · '+logs+' sightings'][i];
+ get('save').disabled=error||(!favs&&!logs);
+ get('open').href='https://hk-bird-guide.pages.dev/?lang='+nav[i].lang+'#/notes';
+}
+nav.forEach((b,i)=>b.onclick=()=>present(i));
+present(navigator.language.startsWith('en')?2:/CN|Hans/i.test(navigator.language)?0:1);
+get('save').onclick=()=>{
+ if(error||(!favs&&!logs))return;
+ const url=URL.createObjectURL(new Blob([JSON.stringify({version:2,birds},null,2)],{type:'application/json;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='HK-Birds-GitHub.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),12000)
+};
+</script>
+</body></html>
