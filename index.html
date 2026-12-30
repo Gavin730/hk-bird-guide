@@ -9,12 +9,13 @@
 <link rel="canonical" href="https://hk-bird-guide.pages.dev/">
 <script>
 (function () {
-  const dest = new URL('https://hk-bird-guide.pages.dev/');
+  const android = /^#\/(?:android|download)\/?$/.test(location.hash);
+  const dest = android ? new URL('./android.html', location.href) : new URL('https://hk-bird-guide.pages.dev/');
   const language = new URLSearchParams(location.search).get('lang');
   if (/^(?:en|english|zh-(?:hans|hant|cn|hk|tw)|hk|tw|traditional|simplified)$/i.test(language || '')) {
     dest.searchParams.set('lang', language);
   }
-  if (/^#\/(?:$|(?:bird|list|search|compare|guide|about|notes)(?:[/?]|$))/.test(location.hash)) {
+  if (/^#\/(?:$|(?:bird|list|search|compare|guide|taxon|about|notes)(?:[/?]|$))/.test(location.hash)) {
     dest.hash = location.hash;
   }
   location.replace(dest.href);
@@ -28,6 +29,7 @@
 <h1>香港觀鳥手冊</h1>
 <p>正在前往新網址…<br><a href="https://hk-bird-guide.pages.dev/">hk-bird-guide.pages.dev</a></p>
 <p lang="en">The Hong Kong Bird Guide has moved. Follow the link above if you are still here.</p>
+<p><a href="./android.html">Android 線上版 · Download APK</a></p>
 <small><a href="./notes.html">匯出舊站收藏與筆記 · Export earlier notes</a></small>
 </main>
 </body>

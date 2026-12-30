@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#faf9f5">
+<meta name="description" content="香港观鸟手册安卓在线版。查阅香港及东亚鸟类 347 种，听录音、看声谱，用简体中文、繁體中文或 English 记录观察。">
+<title>安卓在线版 · 香港观鸟手册</title>
+<link rel="canonical" href="https://gavin730.github.io/hk-bird-guide/android.html">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#103c37;--p:#34504b;--dim:#536b64;--line:#ccd6cd;--paper:#faf9f5;--accent:#92611e;--serif:Georgia,"Songti SC","Noto Serif CJK SC","Source Han Serif SC","PMingLiU",serif}
+body{margin:0 auto;width:min(1120px,89%);color:var(--ink);background:var(--paper);font:16px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.28em;text-decoration-color:#829890}
+a:hover{color:#805215;text-decoration-color:currentColor}
+button{font:inherit;background:none;color:inherit;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+header,.identity,nav,.actions,.cta,figcaption,footer,.verify{display:flex;align-items:center}
+[hidden]{display:none!important}
+header,footer,figcaption,.verify{justify-content:space-between;gap:12px}
+header{min-height:92px;border-bottom:1px solid var(--line)}
+.identity{gap:12px;text-decoration:none}
+.identity strong{display:block;font:600 22px/1.4 var(--serif);letter-spacing:.065em}
+.identity small{display:block;color:var(--dim);font:600 10px/1.6 "Segoe UI",sans-serif;letter-spacing:.16em}
+nav button{position:relative;min-height:44px;min-width:46px;color:var(--dim);font-size:15px;line-height:1.3}
+nav button+button:before{content:"";position:absolute;top:36%;bottom:36%;left:0;border-left:1px solid var(--line)}
+nav button[aria-pressed=true]{color:var(--ink);font-weight:700}
+nav button:hover{color:var(--accent)}
+main{padding:clamp(42px,6.6vw,84px) 0 0}
+.intro{display:grid;grid-template-columns:minmax(0, .9fr) minmax(0, 1.2fr);gap:clamp(30px,6vw,80px);align-items:center}
+.copy{padding-bottom:26px}
+.kicker{letter-spacing:.17em;font-size:12px;font-weight:600;color:var(--accent);margin:0}
+h1{font:600 clamp(42px,4.7vw,62px)/1.26 var(--serif);letter-spacing:.045em;margin:13px 0 18px;text-wrap:balance}
+:lang(en) h1{font-size:clamp(41px,4.5vw,62px);letter-spacing:-.025em;line-height:1.08}
+:lang(en) .identity strong{letter-spacing:.005em}
+:lang(en) .identity small{display:none}
+.lead{margin:0;color:var(--p);font-size:17px;line-height:1.9;max-width:26em;text-wrap:pretty}
+.actions{margin-top:32px;gap:24px;flex-wrap:wrap}
+.cta{justify-content:center;gap:12px;text-decoration:none;background:var(--ink);color:white;padding:15px 25px;font-weight:600;min-height:54px;line-height:1.5;border-radius:5px}
+.cta:hover{background:#20564c;color:white}
+.muted{color:var(--dim);font-size:14px;margin:12px 0 0;font-variant-numeric:tabular-nums}
+.more{font-size:15px}
+figure{margin:0}
+figure>a{display:block}
+figure img{display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;border-radius:3px;background:#e8ebe5}
+figcaption{margin-top:11px;color:var(--dim);font-size:13px;line-height:1.5;flex-wrap:wrap}
+figcaption a{color:inherit;text-decoration:none}figcaption a:hover{text-decoration:underline}
+figcaption i{font:italic 15px var(--serif);margin-left:9px}
+.info{margin-top:clamp(40px,5vw,65px);border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:6.5vw;padding:34px 0 38px}
+h2{font:600 22px/1.45 var(--serif);letter-spacing:.03em;margin:0 0 10px}
+.info p{margin:0;color:var(--p);font-size:15px;line-height:1.95;text-wrap:pretty}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;min-height:70px;padding:14px 0}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";font-size:21px;font-weight:400}
+details[open] summary:after{content:"−"}
+.verify{display:flex;align-items:baseline;font-size:14px;flex-wrap:wrap;margin-bottom:26px;color:var(--dim)}
+code{font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;white-space:normal;overflow-wrap:anywhere;line-height:1.8;color:var(--ink);user-select:all}
+.verify button{color:var(--ink);text-decoration:underline;text-underline-offset:4px;margin-right:20px}
+footer{padding:23px 0 46px;flex-wrap:wrap;color:var(--dim);font-size:14px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+@media(max-width:940px){.intro{grid-template-columns:1fr 1.02fr;gap:32px}.copy{padding-bottom:0}.cta{padding:14px 20px}.actions{gap:16px}.lead{font-size:16px}figure img{aspect-ratio:1.15;object-position:37% center}}
+@media(max-width:740px){
+ body{width:88%;max-width:540px}
+ header{min-height:76px}.identity{gap:7px}.identity strong{font-size:19px;letter-spacing:.04em}.identity small{font-size:8px;letter-spacing:.14em}.identity svg{width:32px;height:auto}
+ nav button{min-width:35px;font-size:14px}
+ main{padding-top:36px}.intro,.info{grid-template-columns:1fr;gap:30px}.copy{padding:0}h1{margin:10px 0 14px;font-size:40px}.kicker{font-size:11px}
+ .actions{margin-top:23px;gap:22px}.cta{padding:14px 20px;min-height:51px}.muted{font-size:13px;margin-top:10px}
+ figure img{aspect-ratio:1.5}figcaption{font-size:12px;margin-top:9px;gap:5px}figcaption i{font-size:13px;margin-left:6px}
+ .info{padding:25px 0 28px;margin-top:32px;gap:24px}h2{font-size:20px;margin-bottom:7px}
+ summary{min-height:62px;font-size:15px}
+ :lang(en) .identity strong{font-size:17px;max-width:10em;line-height:1.15}
+ :lang(en) .cta{font-size:15px;padding-inline:16px}
+ :lang(en) .actions{gap:16px}
+}
+@media(max-width:375px){.identity svg{display:none}.identity strong{font-size:17px}.identity small{letter-spacing:.08em}.actions{gap:14px}.cta{padding-inline:16px}.more{font-size:14px}.lead{font-size:15px}.muted{font-size:12px}figcaption i{display:none}nav button{min-width:32px}:lang(en) .identity strong{font-size:16px}}
+.installation{margin:0 0 16px;color:var(--p);font-size:15px}
+:lang(en) .muted{font-size:13px}
+@media(max-width:940px){.muted{font-size:13px}:lang(zh-Hant) h1{font-size:min(39px,9.75vw)}}
+@media(max-width:375px){.muted,:lang(en) .muted{font-size:12px}footer{font-size:12px;gap:5px}:lang(en) .identity strong{text-wrap:balance}}
+</style>
+</head>
+<body>
+<header>
+<a class="identity" data-main href="https://hk-bird-guide.pages.dev/">
+<svg width="42" height="38" viewBox="0 0 70 58" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 49Q17 43 22 36Q29 25 37 15C42 8 49 9 53 15L66 19L54 20C56 27 51 37 42 39L37 47M20 47H52M28 45L33 38M21 36Q39 40 45 24Q31 31 23 33M44 24L39 18M21 38L6 55"/><circle cx="48" cy="16" r="1" fill="currentColor"/><path d="M10 34Q5 29 9 20C14 24 16 29 10 34ZM13 21Q12 14 21 11Q21 20 13 21" fill="#edcc8c" stroke="none"/></svg>
+<span><strong data-t="brand">香港观鸟手册</strong><small>HONG KONG  /  FIELD GUIDE</small></span>
+</a>
+<nav aria-label="语言 · 語言 · Language" hidden>
+<button type="button" lang="zh-Hans" aria-pressed="true" aria-label="简体中文">简</button>
+<button type="button" lang="zh-Hant" aria-pressed="false" aria-label="繁體中文">繁</button>
+<button type="button" lang="en" aria-pressed="false" aria-label="English">EN</button>
+</nav>
+</header>
+<main>
+<section class="intro" aria-labelledby="app">
+<div class="copy">
+<p class="kicker">ANDROID　/　5.1.0</p>
+<h1 id="app" data-t="name">安卓在线版</h1>
+<p class="lead" data-t="lead">查阅香港及东亚的 347 种鸟。对照羽色，听辨叫声，随手记下观察地点和日期。</p>
+<div class="actions">
+<a class="cta" href="https://github.com/Gavin730/hk-bird-guide/releases/download/v5.1.0/HK-Bird-Guide-5.1.0-online.apk" download="HK-Bird-Guide-5.1.0-online.apk">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span data-t="get">下载 APK</span></a>
+<a class="more" href="https://github.com/Gavin730/hk-bird-guide/releases/tag/v5.1.0"><span data-t="notes">版本说明</span> ↗</a>
+</div>
+<p class="muted">Android 8.0+  ·  83.3 MB  ·  <span data-t="permission">仅申请联网权限</span></p>
+</div>
+<figure>
+<a data-main href="https://hk-bird-guide.pages.dev/#/bird/236">
+<img src="https://hk-bird-guide.pages.dev/photo/WZ671873546.webp" width="3240" height="2160" alt="小白鹭在浅水中觅食" fetchpriority="high"></a>
+<figcaption><a data-main href="https://hk-bird-guide.pages.dev/#/bird/236"><span data-t="bird">小白鹭</span><i lang="la">Egretta garzetta</i></a>
+<a href="https://macaulaylibrary.org/asset/671873546">© Wenluo Zhang</a></figcaption>
+</figure>
+</section>
+<div class="info">
+<section><h2 data-t="read">联网与离线阅读</h2>
+<p data-t="connection">联网时自动加载最新手册，可查看大图、浏览 Merlin / eBird 图集、播放录音。断网时可查阅内置正文、缩略图和部分高清照片。</p></section>
+<section><h2 data-t="keep">收藏与笔记</h2>
+<p data-t="privacy">记录仅存本机，不会上传。应用和浏览器分别保存记录。换机、卸载或清除应用数据前，请在「观鸟笔记」导出 JSON 备份。</p></section>
+</div>
+<details>
+<summary><span data-t="verify">安装与校验 · SHA-256</span></summary>
+<p class="installation" data-t="install">下载后，在手机的「下载」文件夹中打开 APK。更新在线版时，先备份笔记，再直接覆盖安装。</p>
+<div class="verify">
+<code id="digest">73d21841795d0e8e0f432b491c6d04c87a87e5c457f70990c3fac74e84508340</code>
+<span><button id="copy" type="button" data-t="copy" aria-live="polite" hidden>复制</button><a href="https://github.com/Gavin730/hk-bird-guide/releases/download/v5.1.0/HK-Bird-Guide-5.1.0-online.apk.sha256" data-t="checkfile">下载校验文件</a></span>
+</div>
+</details>
+</main>
+<footer><a data-main href="https://hk-bird-guide.pages.dev/"><span data-t="web">在线阅读</span> ↗</a>
+<a data-main href="https://hk-bird-guide.pages.dev/#/about" data-t="credits">资料与许可</a>
+<a href="https://github.com/Gavin730/hk-bird-guide">GitHub ↗</a></footer>
+<script>
+(()=>{
+const doc=document,nav=doc.querySelector('nav'),buttons=[...nav.querySelectorAll('button')],photo=doc.querySelector('figure img'),copy=doc.querySelector('#copy');
+const strings={
+ 'zh-Hans':Object.fromEntries([...doc.querySelectorAll('[data-t]')].map(n=>[n.dataset.t,n.textContent])),
+ 'zh-Hant':{brand:'香港觀鳥手冊',name:'Android 線上版',lead:'查閱香港及東亞的 347 種鳥。對照羽色，聽辨叫聲，隨手記下觀察地點和日期。',get:'下載 APK',notes:'版本說明',permission:'僅申請網絡權限',bird:'小白鷺',alt:'小白鷺在淺水中覓食',read:'連線與離線閱讀',connection:'連線時自動載入最新手冊，可查看大圖、瀏覽 Merlin / eBird 圖集和播放錄音。離線時可查閱內置的正文、縮圖及部分高清照片。',keep:'收藏與筆記',privacy:'記錄只存於本機，不會上傳。應用程式與瀏覽器分別儲存記錄。換機、解除安裝或清除應用程式資料前，請在「觀鳥筆記」匯出 JSON 備份。',install:'下載後，在手機的「下載」資料夾中開啟 APK。更新線上版時，請先備份筆記，再直接覆蓋安裝。',verify:'安裝與驗證 · SHA-256',copy:'複製',copied:'已複製',checkfile:'下載校驗檔',web:'線上閱讀',credits:'資料與授權'},
+ en:{brand:'Hong Kong Bird Guide',name:'Android online edition',lead:'Explore 347 birds of Hong Kong and East Asia. Compare plumages, listen to calls and record where and when you saw each species.',get:'Download APK',notes:'Release notes',permission:'Internet access only',bird:'Little Egret',alt:'A Little Egret feeding in shallow water',read:'Reading in the field',connection:'The app loads the latest guide online, including full-size photos, the Merlin / eBird gallery and sound recordings. Without a connection, you can still read the built-in accounts and view thumbnails and selected high-resolution photos.',keep:'Favourites and notes',privacy:'Records stay on your device. The app and browser keep separate copies. Export a JSON backup from Notes before changing phones, uninstalling or clearing app data.',install:'Open the APK in the Downloads folder on your phone. When updating the online edition, back up your notes and install over the existing app.',verify:'Install and verify · SHA-256',copy:'Copy',copied:'Copied',checkfile:'Download checksum',web:'Read online',credits:'Sources and licences'}
+};
+Object.assign(strings['zh-Hans'],{alt:photo.alt,copied:'已复制'});
+let active,timeout;
+const page=new URL(location.href);
+function setLanguage(code,save=false){
+ clearTimeout(timeout);active=strings[code];doc.documentElement.lang=code;
+ for(const x of doc.querySelectorAll('[data-t]'))x.textContent=active[x.dataset.t];
+ photo.alt=active.alt;doc.title=active.name+' · '+active.brand;
+ for(const btn of buttons)btn.setAttribute('aria-pressed',String(btn.lang===code));
+ for(const a of doc.querySelectorAll('[data-main]')){const u=new URL(a.href);u.searchParams.set('lang',code);a.href=u.href}
+ if(save){page.searchParams.set('lang',code);try{history.replaceState(null,'',page)}catch{}}
+}
+for(const b of buttons)b.onclick=()=>setLanguage(b.lang,true);
+nav.hidden=false;
+copy.hidden=!navigator.clipboard?.writeText;
+copy.onclick=async()=>{
+ const field=doc.querySelector('#digest');
+ try{await navigator.clipboard.writeText(field.textContent);copy.textContent=active.copied;clearTimeout(timeout);timeout=setTimeout(()=>copy.textContent=active.copy,1800)}
+ catch{window.getSelection().selectAllChildren(field)}
+};
+const preferred=page.searchParams.get('lang')||navigator.language||'zh-Hans';
+setLanguage(/^(?:en|english)(?:-|$)/i.test(preferred)?'en':/^(?:hk|tw|traditional|zh-(?:hk|mo|tw|hant)(?:-|$))/i.test(preferred)?'zh-Hant':'zh-Hans')
+})();
+</script>
+</body>
+</html>
