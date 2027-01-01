@@ -8,9 +8,9 @@
 
 ## Android
 
-**[下载 APK · 5.1.1](https://github.com/Gavin730/hk-bird-guide/releases/download/v5.1.1/HK-Bird-Guide-5.1.1.apk)**　·　[安装与校验](https://gavin730.github.io/hk-bird-guide/android.html?lang=zh-Hans)　·　[版本说明](https://github.com/Gavin730/hk-bird-guide/releases/tag/v5.1.1)
+**[下载 APK · 5.1.2](https://github.com/Gavin730/hk-bird-guide/releases/download/v5.1.2/HK-Bird-Guide-5.1.2.apk)**　·　[安装与校验](https://gavin730.github.io/hk-bird-guide/android.html?lang=zh-Hans)　·　[版本说明](https://github.com/Gavin730/hk-bird-guide/releases/tag/v5.1.2)
 
-Android 8.0 及以上　·　83.3 MB　·　仅申请联网权限
+Android 8.0 及以上　·　83.2 MB　·　仅申请联网权限
 
 联网时自动加载最新手册、大图和录音。断网时仍可查阅内置正文、缩略图和部分高清照片。收藏和笔记仅存本机。换机、卸载或清除数据前，请在「观鸟笔记」导出 JSON 备份。
 
@@ -33,7 +33,7 @@ Compare similar species side by side, check plumage across ages and seasons, and
 
 The [Android app](https://hk-bird-guide.pages.dev/?lang=en#/download) supports Android 8.0 and later. Species accounts, thumbnails and selected high-resolution photos remain available offline. Notes and favourites stay on your device. Export a JSON backup from Notebook before switching phones, uninstalling or clearing app data.
 
-[Browse all species](https://hk-bird-guide.pages.dev/?lang=en#/list) · [Hong Kong birds](https://hk-bird-guide.pages.dev/?lang=en#/list/0?hk=1) · [Compare species](https://hk-bird-guide.pages.dev/?lang=en#/compare) · [Field guide](https://hk-bird-guide.pages.dev/?lang=en#/guide) · [Download APK](https://github.com/Gavin730/hk-bird-guide/releases/download/v5.1.1/HK-Bird-Guide-5.1.1.apk)
+[Browse all species](https://hk-bird-guide.pages.dev/?lang=en#/list) · [Hong Kong birds](https://hk-bird-guide.pages.dev/?lang=en#/list/0?hk=1) · [Compare species](https://hk-bird-guide.pages.dev/?lang=en#/compare) · [Field guide](https://hk-bird-guide.pages.dev/?lang=en#/guide) · [Download APK](https://github.com/Gavin730/hk-bird-guide/releases/download/v5.1.2/HK-Bird-Guide-5.1.2.apk)
 
 ## 资料与署名 · Sources and credits
 
